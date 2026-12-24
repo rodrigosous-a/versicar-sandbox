@@ -1,0 +1,99 @@
+/* Review sandbox. Same neutral, cyan and Inter as version 2, kept quiet so the versions stand out. */
+:root {
+  --ground: #e9eef0; --white: #fff; --well: #edf3f4; --ink: #07191d; --ink-2: #4c5f64; --line: #dfe7e9; --cyan-ink: #066b7b;
+  --raise: 0 0 0 1px rgb(7 25 29 / .08), 0 1px 2px rgb(7 25 29 / .12);
+  --float: 0 0 0 1px rgb(7 25 29 / .08), 0 4px 8px -4px rgb(7 25 29 / .18);
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  color-scheme: only light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 500 13px/20px Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; font: inherit; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--cyan-ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 6px; background: var(--white); box-shadow: var(--raise); white-space: nowrap; transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
+.btn:active { transform: scale(.97); }
+.bar__back { padding-left: 8px; }
+
+/* ---------- Canvas ---------- */
+.canvas { position: fixed; inset: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.canvas.is-dragging, .canvas.is-dragging a { cursor: grabbing; }
+.world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.group { position: absolute; margin: 0; }
+/* Titles and labels undo the zoom, so they stay the same size on screen. */
+.group h2, .label { position: absolute; left: 0; transform: scale(calc(1 / var(--z))); transform-origin: 0 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.group h2 { bottom: 100%; font-size: 16px; line-height: 24px; padding-bottom: 28px; }
+.frame { position: absolute; background: var(--white); cursor: pointer; outline: calc(1px / var(--z)) solid rgb(7 25 29 / .12); }
+.frame:focus-visible { outline: calc(3px / var(--z)) solid var(--cyan-ink); }
+.frame img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.label { bottom: 100%; padding-bottom: 6px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.label[data-v="v6"] { color: var(--cyan-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .frame:hover { outline: calc(2px / var(--z)) solid var(--cyan-ink); }
+  .btn:hover, .zoom button:hover { background: #f5f8f9; }
+  .list button:hover { background: var(--well); }
+}
+
+.panel { position: fixed; z-index: 1; left: 8px; top: 8px; width: 248px; max-height: calc(100% - 16px); overflow: auto; border-radius: 8px; background: var(--white); box-shadow: var(--float); }
+.panel__head { padding: 16px 16px 12px; }
+.panel h1 { font-size: 16px; line-height: 24px; }
+.panel p { color: var(--ink-2); text-wrap: pretty; }
+.panel__head p { margin-top: 4px; }
+.panel__open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 16px 16px; }
+.panel__open .btn { padding: 0; }
+.panel__open .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.list { padding: 8px; border-top: .5px solid var(--line); border-bottom: .5px solid var(--line); }
+.list button { display: block; width: 100%; padding: 6px 8px; border-radius: 6px; text-align: left; transition: background-color 150ms var(--ease); }
+.list button:focus-visible { outline-offset: -2px; }
+.panel__help { padding: 12px 16px 16px; font-size: 12px; line-height: 16px; }
+kbd { font: inherit; color: var(--ink); }
+
+.zoom { position: fixed; z-index: 1; right: 8px; bottom: 8px; display: flex; align-items: center; padding: 4px; border-radius: 8px; background: var(--white); box-shadow: var(--float); }
+.zoom button { display: grid; place-items: center; min-width: 32px; height: 32px; border-radius: 4px; transition: background-color 150ms var(--ease); }
+.zoom output { width: 44px; text-align: center; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.zoom .zoom__fit { padding: 0 8px; }
+
+/* ---------- Open page ---------- */
+.viewer { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; background: var(--ground); }
+.bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px; background: var(--white); border-bottom: .5px solid #cdd8db; }
+.pick { position: relative; margin-right: auto; min-width: 0; }
+.pick select { appearance: none; width: 100%; height: 36px; padding: 0 32px 0 12px; border: 0; border-radius: 6px; text-overflow: ellipsis; cursor: pointer;
+  background: var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%234c5f64' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.seg { display: flex; padding: 2px; border-radius: 6px; background: var(--well); }
+.seg button { white-space: pre; height: 32px; padding: 0 12px; border-radius: 4px; color: var(--ink-2); transition: color 150ms var(--ease); }
+.seg button[aria-pressed="true"] { background: var(--white); color: var(--ink); box-shadow: var(--raise); }
+.stage { flex: 1; min-height: 0; display: grid; place-items: center; }
+.stage iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--white); }
+.stage[data-screen="p"] iframe { width: 390px; height: min(844px, 100% - 32px); border-radius: 8px; box-shadow: var(--float); }
+
+@media (max-width: 47.99rem) {
+  body { font-size: 15px; }
+  .btn { height: 44px; }
+  .panel { right: 8px; width: auto; }
+  .panel__head { padding: 12px 12px 8px; }
+  .panel__head p, .panel__help { display: none; }
+  .panel__open { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 12px 12px; }
+  .panel__open .btn:last-child:nth-child(odd) { grid-column: auto; }
+  .list { display: flex; overflow-x: auto; padding: 4px; border-bottom: 0; scrollbar-width: none; }
+  .list button { flex: none; width: auto; height: 44px; padding: 0 12px; }
+  .zoom { bottom: max(8px, env(safe-area-inset-bottom)); }
+  .zoom button { min-width: 44px; height: 44px; }
+  .bar__new { display: none; }
+  .bar__back { width: 44px; padding: 0; }
+  .bar__back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pick { flex: 1; margin: 0; }
+  .pick select { height: 44px; font-size: 16px; }
+  .seg button { min-width: 44px; height: 40px; }
+  .seg button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* A phone already shows the phone layout. */
+  .seg--screen { display: none; }
+  .stage[data-screen] iframe { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

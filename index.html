@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Site da Versicar: seis versões</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500&display=swap">
+  <link rel="stylesheet" href="sandbox.css">
+  <script src="sandbox.js" type="module"></script>
+</head>
+<body>
+  <div class="board" data-board>
+    <aside class="panel">
+      <div class="panel__head">
+        <h1>Site da Versicar</h1>
+        <p>Seis versões, com todas as páginas. Clique numa página do quadro para a usar.</p>
+      </div>
+      <div class="panel__open">
+        <a class="btn" href="#/v1/inicio" aria-label="Abrir versão 1">Versão 1</a>
+        <a class="btn" href="#/v2/inicio" aria-label="Abrir versão 2">Versão 2</a>
+        <a class="btn" href="#/v3/inicio" aria-label="Abrir versão 3">Versão 3</a>
+        <a class="btn" href="#/v4/inicio" aria-label="Abrir versão 4">Versão 4</a>
+        <a class="btn" href="#/v5/inicio" aria-label="Abrir versão 5">Versão 5</a>
+        <a class="btn" href="#/v6/inicio" aria-label="Abrir versão 6">Versão 6</a>
+      </div>
+      <nav class="list" aria-label="Páginas no quadro" data-list></nav>
+      <p class="panel__help">Arraste para mover. Para aproximar, use dois dedos ou <kbd>Ctrl</kbd> e a roda do rato.</p>
+    </aside>
+    <main class="canvas" data-canvas aria-label="Quadro com as páginas das seis versões">
+      <div class="world" data-world></div>
+    </main>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" data-zoom="out" aria-label="Afastar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+      <output data-level>100%</output>
+      <button type="button" data-zoom="in" aria-label="Aproximar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+      <button type="button" class="zoom__fit" data-zoom="fit">Ver tudo</button>
+    </div>
+  </div>
+
+  <div class="viewer" data-viewer hidden>
+    <header class="bar">
+      <a class="btn bar__back" href="#/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4 5.5 8l4 4"/></svg><span>Quadro</span></a>
+      <label class="pick"><span class="sr">Página</span><select data-pick></select></label>
+      <div class="seg" role="group" aria-label="Versão" data-versions>
+        <button type="button" data-v="v1"><span>Versão </span>1</button>
+        <button type="button" data-v="v2"><span>Versão </span>2</button>
+        <button type="button" data-v="v3"><span>Versão </span>3</button>
+        <button type="button" data-v="v4"><span>Versão </span>4</button>
+        <button type="button" data-v="v5"><span>Versão </span>5</button>
+        <button type="button" data-v="v6"><span>Versão </span>6</button>
+      </div>
+      <div class="seg seg--screen" role="group" aria-label="Ecrã" data-screens>
+        <button type="button" data-s="d">Computador</button>
+        <button type="button" data-s="p">Telemóvel</button>
+      </div>
+      <a class="btn bar__new" target="_blank" rel="noopener" data-new>Abrir sem barra</a>
+    </header>
+    <div class="stage" data-stage></div>
+  </div>
+</body>
+</html>

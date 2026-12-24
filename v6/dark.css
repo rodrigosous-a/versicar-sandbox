@@ -1,0 +1,109 @@
+/* The dark version of version 6. theme.js turns it on with data-theme="dark" on <html>; the switch is in the footer.
+   It only changes colors: layout, type and motion stay in styles.css.
+   Three steps, each lighter than the one below it: the page, a band or card on it, a control on a card.
+   A step is told apart by its fill and a thin solid edge. Shadows can't do that on a dark ground. */
+
+:root[data-theme="dark"] {
+  --paper: #071a21;       /* the page; the same color the photos fade into */
+  --paper-2: #0e2932;     /* cards and bands */
+  --raise: #17363f;       /* controls and chips on a card */
+  --well: #05141a;        /* fields, sunk into the ground */
+  --ink: #f2f7f8;         /* 16:1 on the page */
+  --ink-2: #a9bcc2;       /* secondary text: 9:1 on the page, 7.7:1 on a card */
+  --on-light: #071a21;    /* text on cyan and on white */
+  --line: rgb(255 255 255 / .13);
+  --line-card: #234650;   /* the edge of a card */
+  --edge: #728b93;        /* field edges: 4.2:1 on a card */
+  --cyan-ink: #3dd4e8;
+  --red: #ff9d94;
+  --focus: #fff;
+  --shadow: 0 1px 2px rgb(0 0 0 / .5);
+  color-scheme: only dark;
+}
+
+/* :where() adds no weight, so each rule here beats only the same rule in styles.css. */
+:where([data-theme="dark"]) {
+  ::selection { background: var(--cyan); color: var(--on-light); }
+
+  /* Text that sits on cyan or white stays dark. */
+  .skip, .btn--primary, .btn--white, .plate__c, .map__place--home i, .card__badge, .sent__icon { color: var(--on-light); }
+  .plate__c--eu { color: #fff; }
+
+  /* Plates: the thin cyan edge everywhere, since a dark plate would melt into a dark page. */
+  .plate::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 max(1px, .018em) rgb(61 212 232 / .6); pointer-events: none; }
+  .code { box-shadow: 0 0 0 1px rgb(61 212 232 / .5); }
+
+  /* Buttons: what was the dark button is the white one here. */
+  .btn--dark { background: #fff; color: var(--on-light); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn--dark:hover { background: #dcf4f7; }
+    .btn--line:hover, .price__actions .btn--dark:hover { background: var(--ink); color: var(--on-light); }
+    .wa:hover { background: #20454f; }
+  }
+  .wa { background: var(--raise); }
+
+  /* Cards and bands, one step up from the page */
+  .cell--dark, .post--feature, .card--promo { background: var(--paper-2); }
+  .post, .split__cell, .side, .price, .car-sec, .ev, .sent, .empty, .toc, .ev-intro > .cell, .ideal > .cell { box-shadow: inset 0 0 0 1px var(--line-card); }
+  .car-sec--note { box-shadow: none; }
+  .band { background: var(--paper-2); }
+  .foot { background: var(--well); }
+
+  /* Search card */
+  .search { background: var(--paper-2); box-shadow: 0 0 0 1px var(--line-card), 0 24px 48px -24px rgb(0 0 0 / .8); }
+  .field select, .input select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23f2f7f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6.5 4 4 4-4'/%3E%3C/svg%3E"); }
+  .field option { background: var(--paper-2); }
+  .filters__row .field { box-shadow: inset 0 0 0 1px var(--line-card); }
+
+  .facts { color: #8298a0; }
+  .car__media img, .card__media img, .post img, .gallery__main, .gallery__thumb { background-color: var(--paper-2); }
+
+  /* Electric cars: the cyan panels turn dark and the number keeps the color, or they would glare. */
+  .ev__lead, .ev-intro__fact { background: var(--raise); }
+  .ev__fact strong, .ev-intro__fact strong { color: var(--cyan-bright); }
+  .ranges li { border-color: var(--line); }
+
+  .faq summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%233dd4e8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 3v14M3 10h14'/%3E%3C/svg%3E"); }
+  .features summary::after { background-color: var(--raise); }
+
+  /* Forms */
+  .form { background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line-card); }
+  .form__for { background: rgb(61 212 232 / .14); }
+  .input input, .input select, .input textarea { background-color: var(--well); }
+  .choice span { background: var(--raise); box-shadow: inset 0 0 0 1px #35606c; }
+  .choice input:checked + span { background: rgb(61 212 232 / .16); color: #fff; box-shadow: inset 0 0 0 1.5px var(--cyan-bright); }
+  @media (hover: hover) and (pointer: fine) { .choice input:not(:checked):hover + span { background: #20454f; } }
+  .next li::before { background: var(--raise); }
+
+  /* The table of electric cars */
+  .compare { background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line-card); }
+  .compare thead th { background: var(--raise); }
+
+  /* Photos fade into the page above and below them. On a light page the hard edge was fine; here it reads as a seam. */
+  .hero__photo::after { background:
+    linear-gradient(0deg, var(--paper), rgb(7 26 33 / .7) 12%, transparent 34%),
+    linear-gradient(90deg, rgb(7 26 33 / .92), rgb(7 26 33 / .7) 34%, transparent 62%),
+    linear-gradient(rgb(7 26 33 / .72), rgb(7 26 33 / .4) 45%, transparent 66%); }
+  .page--road::before { background:
+    linear-gradient(0deg, var(--paper), rgb(7 26 33 / .7) 14%, transparent 42%),
+    linear-gradient(rgb(7 26 33 / .6), transparent 40%),
+    linear-gradient(90deg, rgb(7 26 33 / .92), rgb(7 26 33 / .62) 40%, transparent 70%),
+    url("img/hero.jpg") 100% 78% / cover; }
+  .page--ev6::before, .page--v90::before {
+    -webkit-mask: linear-gradient(90deg, transparent, #000 55%), linear-gradient(0deg, transparent, #000 40%); -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent, #000 55%) intersect, linear-gradient(0deg, transparent, #000 40%); }
+  .close { background:
+    linear-gradient(var(--paper), transparent 34%),
+    linear-gradient(90deg, rgb(7 26 33 / .88), rgb(7 26 33 / .55)),
+    linear-gradient(0deg, var(--paper), transparent 40%),
+    url("img/hero.jpg") 70% 64% / cover, var(--paper); }
+  @media (max-width: 60rem) {
+    .hero__photo::after { background: linear-gradient(0deg, var(--paper), transparent 34%); }
+    .page--road::before { background:
+      linear-gradient(0deg, var(--paper), transparent 30%),
+      linear-gradient(rgb(7 26 33 / .78), rgb(7 26 33 / .7)),
+      url("img/hero.jpg") 68% 60% / cover; }
+    .page--ev6::before, .page--v90::before {
+      -webkit-mask: linear-gradient(transparent, #000 45%, #000 70%, transparent); mask: linear-gradient(transparent, #000 45%, #000 70%, transparent); }
+  }
+}
