@@ -1,0 +1,13 @@
+{
+  "exemplo": {
+    "encomendas": [
+      { "numero": "1042", "carro": "hyundai-ioniq-6-3", "data": "14 de dezembro de 2026", "etapa": 2, "entrega": "25 de janeiro de 2027" },
+      { "numero": "0987", "carro": "volvo-v90-cross-country-9", "data": "24 de agosto de 2026", "entregue": "2 de outubro de 2026" }
+    ],
+    "pedidos": [
+      { "carro": "audi-a6-4", "data": "28 de dezembro de 2026", "cliente": "Particular", "estado": "enviado" },
+      { "titulo": "Carrinha híbrida, até 45.000 €", "data": "29 de dezembro de 2026", "cliente": "Empresa", "estado": "preparar" }
+    ]
+  },
+  "nova": { "encomendas": [], "pedidos": [] }
+}
